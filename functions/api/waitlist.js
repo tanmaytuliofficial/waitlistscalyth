@@ -340,7 +340,7 @@ For data inquiries or removal requests, contact info@scalyth.tech.`;
       } catch (e) {}
     }
 
-    return new Response(JSON.stringify({ success: true, count: 16, name: safeName, role: safeRole, trackingId }), {
+    return new Response(JSON.stringify({ success: true, name: safeName, role: safeRole, trackingId }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
@@ -354,12 +354,9 @@ For data inquiries or removal requests, contact info@scalyth.tech.`;
 export async function onRequestGet() {
   return new Response(
     JSON.stringify({
-      count: 16,
-      recent: [
-        { maskedName: 'A***n', role: 'Founder' },
-        { maskedName: 'R***n', role: 'CTO' },
-        { maskedName: 'S***h', role: 'Operator' },
-      ],
+      status: 'active',
+      cohort: 'Cohort 01',
+      open: true,
     }),
     { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
   );
