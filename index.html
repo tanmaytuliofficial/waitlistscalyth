@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Scalyth — Revenue Workflow Intelligence & Deal Recovery</title>
-    <meta name="description" content="Scalyth connects to your CRM and inbox to surface stalled deals, draft follow-ups, and keep pipeline moving — with your team in full control.">
+    <title>Scalyth — Autonomous Business Intelligence & Growth Engine</title>
+    <meta name="description" content="One unified AI ecosystem that knows what's holding your business back — and automatically executes what to do next.">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,6 +202,20 @@
         </div>
     </div>
 
+    <!-- LIVE SIGNUP ACTIVITY NOTIFICATION (Side / Bottom Left Toast) -->
+    <div id="live-signup-toast" class="fixed bottom-6 left-6 z-40 transform translate-y-8 opacity-0 pointer-events-none transition-all duration-500 ease-out flex items-center gap-3 p-2.5 pr-4 rounded-full bg-[#101016]/90 backdrop-blur-xl border border-white/10 shadow-[0_10px_35px_rgba(0,0,0,0.8)]">
+        <div id="live-toast-avatar" class="w-8 h-8 rounded-full bg-gradient-to-tr from-indigo-500 to-emerald-400 flex items-center justify-center text-xs font-bold text-white shrink-0 shadow-inner">
+            A
+        </div>
+        <div class="text-left text-xs leading-tight">
+            <div class="flex items-center gap-1.5">
+                <span id="live-toast-name" class="font-medium text-white">A***a</span>
+                <span id="live-toast-role" class="text-[10px] font-mono text-neutral-400 bg-white/5 px-1.5 py-0.5 rounded">(Founder)</span>
+            </div>
+            <p class="text-[10px] text-neutral-400 mt-0.5">joined the waitlist <span class="text-neutral-500" id="live-toast-time">• 2m ago</span></p>
+        </div>
+    </div>
+
     <!-- MAIN PAGE CONTAINER (CatalystConnect style Hook Landing) -->
     <div id="main-landing" class="relative z-10 flex flex-col items-center w-full transition-all duration-700">
         
@@ -233,15 +247,15 @@
         <section class="min-h-[85vh] w-full flex flex-col items-center justify-center px-4 sm:px-6 pt-36 sm:pt-44 md:pt-48 pb-20 relative">
             <div class="max-w-4xl w-full flex flex-col items-center text-center mt-4 sm:mt-8">
                 
-                <!-- Massive Dynamic Headline -->
+                <!-- Massive Dynamic Kinetic Headline -->
                 <h1 class="font-heading font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] text-white mb-6">
-                    Turn missed follow-ups into <br />
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-100 to-neutral-400 border-b-2 border-white/20 pb-1">closed revenue.</span>
+                    Start scaling with <br />
+                    <span id="rotating-word" class="word-flip text-transparent bg-clip-text bg-gradient-to-r from-white via-neutral-100 to-neutral-400 border-b-2 border-white/20 pb-1">intelligence.</span>
                 </h1>
 
                 <!-- Subheading / Value Proposition -->
-                <p class="text-sm sm:text-base md:text-lg text-neutral-300 max-w-2xl font-light leading-relaxed mb-10">
-                    Scalyth monitors your CRM and inbox to surface stalled deals, prioritize high-intent leads, and draft context-aware follow-ups. Your team approves every action before it sends.
+                <p class="text-sm sm:text-base md:text-lg text-mutedText max-w-2xl font-light leading-relaxed mb-10">
+                    Scalyth is the autonomous intelligence layer for modern business — identifying operational bottlenecks in real time and orchestrating revenue workflows without the chaos.
                 </p>
 
                 <!-- High-Converting Waitlist Hero Action Bar -->
@@ -263,16 +277,14 @@
                     </form>
                 </div>
 
-                <!-- Early Access Status & Cohort Transparency -->
-                <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-neutral-400 font-mono">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-medium tracking-wide">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Private Beta • Cohort 01
-                    </span>
-                    <span class="text-neutral-600 hidden sm:inline">•</span>
-                    <span>Rolling onboarding</span>
-                    <span class="text-neutral-600 hidden sm:inline">•</span>
-                    <span class="text-neutral-400">No credit card required</span>
+                <!-- Social Proof Stats (Starts 10+ and dynamically increments) -->
+                <div class="flex items-center gap-2 text-xs text-neutral-400 font-mono">
+                    <div class="flex -space-x-1.5 overflow-hidden mr-1">
+                        <div class="inline-block h-4 w-4 rounded-full ring-2 ring-[#08080C] bg-gradient-to-tr from-blue-500 to-indigo-500"></div>
+                        <div class="inline-block h-4 w-4 rounded-full ring-2 ring-[#08080C] bg-gradient-to-tr from-purple-500 to-pink-500"></div>
+                        <div class="inline-block h-4 w-4 rounded-full ring-2 ring-[#08080C] bg-gradient-to-tr from-emerald-500 to-teal-500"></div>
+                    </div>
+                    <span><strong id="waitlist-count-badge" class="text-white font-bold">10+</strong> founders & operators queued for early access</span>
                 </div>
 
             </div>
@@ -283,13 +295,13 @@
             <div class="text-center mb-12">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-neutral-400 font-mono text-xs mb-3">
                     <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span>
-                    WHERE REVENUE GETS STUCK
+                    MOST BUSINESSES STRUGGLE WITH
                 </div>
                 <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
-                    Why qualified deals go cold between meetings.
+                    The invisible friction bleeding your pipeline.
                 </h2>
                 <p class="text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto mt-2">
-                    When sales teams juggle disconnected tabs, high-intent prospects slip through the cracks:
+                    How disconnected tools and delayed responses systematically stall qualified revenue:
                 </p>
             </div>
 
@@ -299,10 +311,10 @@
                 <!-- Node 1 -->
                 <div class="flex-1 glass-pill p-5 rounded-2xl relative border border-white/10 hover:border-rose-500/30 transition-all flex flex-col justify-between">
                     <div>
-                        <div class="text-[10px] font-mono text-rose-400 font-semibold mb-1 tracking-wider">01 // SLOW REPLIES</div>
+                        <div class="text-[10px] font-mono text-rose-400 font-semibold mb-1 tracking-wider">01 // RESPONSE LAG</div>
                         <h3 class="text-sm font-bold text-white mb-1.5">Delayed Follow-ups</h3>
                         <p class="text-xs text-neutral-400 leading-relaxed">
-                            Inbound leads wait hours for a reply. By the time someone reaches out, the buyer moved on.
+                            High-intent leads wait hours for manual callbacks, losing conversion momentum.
                         </p>
                     </div>
                 </div>
@@ -316,10 +328,10 @@
                 <!-- Node 2 -->
                 <div class="flex-1 glass-pill p-5 rounded-2xl relative border border-white/10 hover:border-amber-500/30 transition-all flex flex-col justify-between">
                     <div>
-                        <div class="text-[10px] font-mono text-amber-400 font-semibold mb-1 tracking-wider">02 // SILOED DATA</div>
-                        <h3 class="text-sm font-bold text-white mb-1.5">Scattered Context</h3>
+                        <div class="text-[10px] font-mono text-amber-400 font-semibold mb-1 tracking-wider">02 // TOOL SPRAWL</div>
+                        <h3 class="text-sm font-bold text-white mb-1.5">15+ Isolated Tools</h3>
                         <p class="text-xs text-neutral-400 leading-relaxed">
-                            Call notes, emails, and action items stay trapped across separate apps instead of the CRM.
+                            Fragmented SaaS apps trapping critical customer context across separate silos.
                         </p>
                     </div>
                 </div>
@@ -333,10 +345,10 @@
                 <!-- Node 3 -->
                 <div class="flex-1 glass-pill p-5 rounded-2xl relative border border-white/10 hover:border-amber-500/30 transition-all flex flex-col justify-between">
                     <div>
-                        <div class="text-[10px] font-mono text-amber-400 font-semibold mb-1 tracking-wider">03 // REPETITIVE ADMIN</div>
-                        <h3 class="text-sm font-bold text-white mb-1.5">Manual CRM Upkeep</h3>
+                        <div class="text-[10px] font-mono text-amber-400 font-semibold mb-1 tracking-wider">03 // MANUAL DRAIN</div>
+                        <h3 class="text-sm font-bold text-white mb-1.5">30+ Hours Admin</h3>
                         <p class="text-xs text-neutral-400 leading-relaxed">
-                            Reps spend critical hours copying fields and drafting recaps instead of closing opportunities.
+                            Operators burn critical weekly hours manually updating CRM records and following up.
                         </p>
                     </div>
                 </div>
@@ -350,10 +362,10 @@
                 <!-- Node 4 -->
                 <div class="flex-1 glass-pill p-5 rounded-2xl relative border border-white/10 hover:border-rose-500/30 transition-all flex flex-col justify-between">
                     <div>
-                        <div class="text-[10px] font-mono text-rose-400 font-semibold mb-1 tracking-wider">04 // BLINDSPOTS</div>
-                        <h3 class="text-sm font-bold text-white mb-1.5">Silent Deal Decay</h3>
+                        <div class="text-[10px] font-mono text-rose-400 font-semibold mb-1 tracking-wider">04 // REVENUE LEAK</div>
+                        <h3 class="text-sm font-bold text-white mb-1.5">Silent Blindspots</h3>
                         <p class="text-xs text-neutral-400 leading-relaxed">
-                            Deals sit idle without next steps until leadership reviews pipeline metrics at month-end.
+                            Zero real-time visibility into where qualified pipeline drops off until month-end.
                         </p>
                     </div>
                 </div>
@@ -363,84 +375,7 @@
             <!-- Downward Convergence Flow Connector -->
             <div class="flex flex-col items-center justify-center pt-10 pb-2">
                 <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-mono shadow-[0_0_20px_rgba(16,185,129,0.18)]">
-                    <span>↓</span> HOW SCALYTH RESOLVES IT <span>↓</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- PRODUCT WORKFLOW DEMONSTRATION (Connect -> Detect -> Act -> Control -> Measure) -->
-        <section class="w-full max-w-5xl px-4 sm:px-6 pt-6 pb-16">
-            <div class="text-center mb-10">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-mono text-xs mb-3">
-                    THE WORKFLOW
-                </div>
-                <h2 class="font-heading text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
-                    Five steps. Zero rogue automations.
-                </h2>
-                <p class="text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto mt-2">
-                    Every follow-up draft and record update stays visible to your team before anything reaches a prospect.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
-                <!-- Step 1: Connect -->
-                <div class="glass-pill p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="text-[10px] font-mono text-neutral-400 font-semibold mb-2 tracking-wider">01 // CONNECT</div>
-                        <h3 class="text-sm font-bold text-white mb-1.5">Plug in your tools</h3>
-                        <p class="text-xs text-neutral-400 leading-relaxed">
-                            Connect HubSpot, Salesforce, Gmail, and Slack with read-write OAuth.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-white/5 text-[10px] font-mono text-neutral-500">2 min setup</div>
-                </div>
-
-                <!-- Step 2: Detect -->
-                <div class="glass-pill p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="text-[10px] font-mono text-neutral-400 font-semibold mb-2 tracking-wider">02 // DETECT</div>
-                        <h3 class="text-sm font-bold text-white mb-1.5">Flag idle pipeline</h3>
-                        <p class="text-xs text-neutral-400 leading-relaxed">
-                            Surfaces qualified prospects waiting on replies or missing scheduled next steps.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-white/5 text-[10px] font-mono text-neutral-500">Continuous check</div>
-                </div>
-
-                <!-- Step 3: Act -->
-                <div class="glass-pill p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="text-[10px] font-mono text-neutral-400 font-semibold mb-2 tracking-wider">03 // ACT</div>
-                        <h3 class="text-sm font-bold text-white mb-1.5">Draft the follow-up</h3>
-                        <p class="text-xs text-neutral-400 leading-relaxed">
-                            Writes tailored emails referencing past notes, objections, and deal stage.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-white/5 text-[10px] font-mono text-neutral-500">Context-aware</div>
-                </div>
-
-                <!-- Step 4: Control -->
-                <div class="glass-pill p-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.02] hover:border-emerald-500/50 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="text-[10px] font-mono text-emerald-400 font-semibold mb-2 tracking-wider">04 // CONTROL</div>
-                        <h3 class="text-sm font-bold text-white mb-1.5">One-click approval</h3>
-                        <p class="text-xs text-neutral-300 leading-relaxed">
-                            Review and approve drafts directly in Slack or email. Nothing sends without your sign-off.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-emerald-500/20 text-[10px] font-mono text-emerald-400">Human-in-the-loop</div>
-                </div>
-
-                <!-- Step 5: Measure -->
-                <div class="glass-pill p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="text-[10px] font-mono text-neutral-400 font-semibold mb-2 tracking-wider">05 // MEASURE</div>
-                        <h3 class="text-sm font-bold text-white mb-1.5">Track recovered revenue</h3>
-                        <p class="text-xs text-neutral-400 leading-relaxed">
-                            Monitor reply rates, recovered deals, and hours saved on manual CRM data entry.
-                        </p>
-                    </div>
-                    <div class="mt-4 pt-3 border-t border-white/5 text-[10px] font-mono text-neutral-500">Clear reporting</div>
+                    <span>↓</span> CONVERGED &amp; RESOLVED BY SCALYTH <span>↓</span>
                 </div>
             </div>
         </section>
@@ -449,8 +384,8 @@
         <section class="w-full max-w-7xl px-4 sm:px-6 py-14 border-t border-white/[0.06]">
             <div class="glass-pill p-8 rounded-3xl text-center flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
                 <div class="text-left">
-                    <h4 class="font-heading font-bold text-white text-base sm:text-lg">Ready to stop losing deals to slow follow-ups?</h4>
-                    <p class="text-xs sm:text-sm text-neutral-400">Early access cohorts get rolling onboarding, direct support, and founding member terms.</p>
+                    <h4 class="font-heading font-bold text-white text-base sm:text-lg">Ready to experience autonomous business intelligence?</h4>
+                    <p class="text-xs sm:text-sm text-neutral-400">Early access cohorts receive priority onboarding and founding terms.</p>
                 </div>
                 <button onclick="startAwakeningSequence()" class="bg-white text-black hover:bg-neutral-200 text-xs font-heading font-bold uppercase tracking-wider px-6 py-3.5 rounded-full transition-all shrink-0 shadow-[0_0_20px_rgba(255,255,255,0.2)] cursor-pointer">
                     Request Early Access →
@@ -462,7 +397,7 @@
         <footer class="w-full py-8 text-center text-xs text-neutral-600 font-mono border-t border-white/[0.04] flex items-center justify-center gap-3">
             <span>© 2026 Scalyth. All rights reserved.</span>
             <span>•</span>
-            <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="text-neutral-500 hover:text-neutral-300 underline underline-offset-4 decoration-neutral-800 transition-colors">Privacy Notice</a>
+            <a href="/privacy.html" class="text-neutral-500 hover:text-neutral-300 underline underline-offset-4 decoration-neutral-800 transition-colors">Privacy Notice</a>
         </footer>
     </div>
 
@@ -519,14 +454,14 @@
                         Early Access
                     </p>
                     <h2 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-bold tracking-tighter leading-[1.0] mb-6 uppercase text-white drop-shadow-md">
-                        REVENUE<br>
+                        BUSINESS<br>
                         INTELLIGENCE,<br>
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-neutral-100 via-neutral-300 to-neutral-600">
-                            WITHOUT<br>THE BUSYWORK.
+                            WITHOUT<br>THE FRICTION.
                         </span>
                     </h2>
                     <p class="text-xs sm:text-sm text-neutral-400 font-light leading-relaxed max-w-sm">
-                        Scalyth surfaces stalled leads, drafts follow-ups, and keeps CRM records updated. Complete your profile to request early access.
+                        Scalyth automates revenue workflows and eliminates operational bottlenecks. Enter your details to request early access.
                     </p>
                 </div>
             </div>
@@ -638,7 +573,7 @@
                             </button>
 
                             <p class="text-[11px] text-neutral-500 font-light mt-2">
-                                By joining, you consent to receive waitlist notifications and invite keys from Scalyth. See our <a href="/privacy.html" target="_blank" rel="noopener noreferrer" class="text-neutral-400 hover:text-white underline">Privacy Notice</a>.
+                                By joining, you consent to receive waitlist notifications and invite keys from Scalyth. See our <a href="/privacy.html" target="_blank" class="text-neutral-400 hover:text-white underline">Privacy Notice</a>.
                             </p>
                         </div>
                     </div>
@@ -652,7 +587,7 @@
                             You are on the early access list.
                         </p>
                         <p class="text-sm text-neutral-400 font-light leading-relaxed">
-                            We sent a confirmation to your email. We will reach out with your invite link as soon as your cohort opens.
+                            A confirmation email has been dispatched to your inbox. We will reach out as soon as early access is available for your profile.
                         </p>
                     </div>
 
@@ -667,29 +602,93 @@
     <!-- ========================================================================= -->
     <script>
         const WAITLIST_API_URL = "/api/waitlist";
+        let currentQueueCount = 10;
 
         /* ----------------------------------------------------
-           1. HEADLINE
+           1. ROTATING WORDS & PROBLEM TICKER
            ---------------------------------------------------- */
+        const rotatingWords = [
+            "intelligence.",
+            "clarity.",
+            "autonomy.",
+            "precision.",
+            "scalyth."
+        ];
+        let wordIndex = 0;
         const wordEl = document.getElementById("rotating-word");
-        if (wordEl) {
-            const rotatingWords = ["closed revenue.", "pipeline momentum."];
-            let wordIndex = 0;
-            setInterval(() => {
-                wordEl.classList.add("changing");
-                setTimeout(() => {
-                    wordIndex = (wordIndex + 1) % rotatingWords.length;
-                    wordEl.innerText = rotatingWords[wordIndex];
-                    wordEl.classList.remove("changing");
-                }, 300);
-            }, 3000);
+
+        setInterval(() => {
+            wordEl.classList.add("changing");
+            setTimeout(() => {
+                wordIndex = (wordIndex + 1) % rotatingWords.length;
+                wordEl.innerText = rotatingWords[wordIndex];
+                wordEl.classList.remove("changing");
+            }, 300);
+        }, 2400);
+
+        // Rotating word keeps headline dynamic
+
+
+        /* ----------------------------------------------------
+           2. LIVE SIGNUP SOCIAL PROOF TOAST ENGINE
+           ---------------------------------------------------- */
+        const liveToast = document.getElementById('live-signup-toast');
+        const toastName = document.getElementById('live-toast-name');
+        const toastRole = document.getElementById('live-toast-role');
+        const toastTime = document.getElementById('live-toast-time');
+        const toastAvatar = document.getElementById('live-toast-avatar');
+        const countBadge = document.getElementById('waitlist-count-badge');
+
+        const initialMaskedFeed = [
+            { name: "A***n", role: "Founder", time: "1m ago", char: "A", grad: "from-blue-500 to-indigo-500" },
+            { name: "R***n", role: "CTO", time: "3m ago", char: "R", grad: "from-purple-500 to-pink-500" },
+            { name: "S***h", role: "Operator", time: "5m ago", char: "S", grad: "from-emerald-500 to-teal-500" },
+            { name: "K***r", role: "Founder", time: "8m ago", char: "K", grad: "from-amber-500 to-orange-500" },
+            { name: "D***v", role: "Growth", time: "11m ago", char: "D", grad: "from-cyan-500 to-blue-500" },
+            { name: "E***a", role: "AI Engineer", time: "14m ago", char: "E", grad: "from-fuchsia-500 to-rose-500" },
+            { name: "V***m", role: "CEO", time: "17m ago", char: "V", grad: "from-teal-500 to-emerald-500" }
+        ];
+
+        let feedIndex = 0;
+
+        function showLiveToast(item) {
+            toastName.innerText = item.name;
+            toastRole.innerText = `(${item.role})`;
+            toastTime.innerText = `• ${item.time}`;
+            toastAvatar.innerText = item.char || item.name[0];
+            toastAvatar.className = `w-8 h-8 rounded-full bg-gradient-to-tr ${item.grad || 'from-indigo-500 to-emerald-400'} flex items-center justify-center text-xs font-bold text-white shrink-0 shadow-inner`;
+
+            liveToast.classList.remove('translate-y-8', 'opacity-0', 'pointer-events-none');
+            liveToast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                liveToast.classList.remove('translate-y-0', 'opacity-100');
+                liveToast.classList.add('translate-y-8', 'opacity-0', 'pointer-events-none');
+            }, 3800);
         }
 
+        // Live toast triggered exclusively upon genuine user signup in handleFinalSubmit()
 
-        /* ----------------------------------------------------
-           2. COHORT STATUS
-           ---------------------------------------------------- */
-        // Clean, verifiable Cohort status (no simulated counters or toasts)
+        // Fetch live count from API
+        async function fetchLiveCount() {
+            try {
+                let savedMax = parseInt(localStorage.getItem('scalyth_waitlist_max_count') || '10', 10);
+                const res = await fetch(WAITLIST_API_URL);
+                if (res.ok) {
+                    const data = await res.json();
+                    const liveCount = data.lifetime_count || data.count || 10;
+                    currentQueueCount = Math.max(savedMax, liveCount, 10);
+                } else {
+                    currentQueueCount = Math.max(savedMax, 10);
+                }
+                localStorage.setItem('scalyth_waitlist_max_count', currentQueueCount.toString());
+                countBadge.innerText = `${currentQueueCount}+`;
+            } catch(e) {
+                let savedMax = parseInt(localStorage.getItem('scalyth_waitlist_max_count') || '10', 10);
+                countBadge.innerText = `${savedMax}+`;
+            }
+        }
+        fetchLiveCount();
 
 
         /* ----------------------------------------------------
@@ -1564,7 +1563,29 @@
                     created_at: new Date().toISOString()
                 });
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+                // Monotonic counter update (never drops)
+                let savedMax = parseInt(localStorage.getItem('scalyth_waitlist_max_count') || '10', 10);
+                savedMax = Math.max(savedMax + 1, existing.length, 11);
+                localStorage.setItem('scalyth_waitlist_max_count', savedMax.toString());
+                currentQueueCount = savedMax;
+                countBadge.innerText = `${currentQueueCount}+`;
             } catch(e) {}
+
+            // Immediate real-time social proof toast for the user
+            const masked = finalName.length > 2 
+                ? `${finalName[0]}***${finalName[finalName.length - 1]}`
+                : `${finalName[0]}*`;
+
+            setTimeout(() => {
+                showLiveToast({
+                    name: masked,
+                    role: finalRole,
+                    time: "Just now",
+                    char: finalName[0].toUpperCase(),
+                    grad: "from-emerald-400 to-cyan-500"
+                });
+            }, 1200);
 
             setTimeout(() => {
                 submitBtn.classList.add('hidden');
