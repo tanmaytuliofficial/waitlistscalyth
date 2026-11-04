@@ -184,6 +184,55 @@
         .role-scrollbar::-webkit-scrollbar-thumb:hover {
             background: rgba(255, 255, 255, 0.35);
         }
+    
+        /* Scalyth Golden A Endless Upward Hover Motion */
+        .scalyth-a-window {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            height: 1.15em;
+            width: 0.84em;
+            vertical-align: middle;
+            margin: 0 0.04em;
+        }
+
+        .scalyth-a-track {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        .scalyth-a-track svg {
+            width: 0.82em;
+            height: 1.15em;
+            flex-shrink: 0;
+            color: #E5B842;
+            filter: drop-shadow(0 0 7px rgba(229, 184, 66, 0.7));
+            transition: filter 0.3s ease;
+        }
+
+        @keyframes scalythInfiniteRise {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-50%);
+            }
+        }
+
+        .scalyth-logo-group:hover .scalyth-a-track,
+        .scalyth-a-window:hover .scalyth-a-track {
+            animation: scalythInfiniteRise 0.5s linear infinite;
+        }
+
+        .scalyth-logo-group:hover .scalyth-a-track svg {
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.95));
+        }
     </style>
 </head>
 <body class="relative min-h-screen">
@@ -223,14 +272,64 @@
         <header class="fixed top-0 left-0 right-0 flex justify-center z-50 pt-5 px-4 pointer-events-none">
             <nav class="glass-pill rounded-full py-2.5 px-5 sm:px-6 w-full max-w-3xl flex items-center justify-between pointer-events-auto transition-all">
                 
-                <!-- Logo & Brand -->
-                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-                    <div class="w-6 h-6 rounded-md bg-white text-black font-heading font-black text-xs flex items-center justify-center tracking-tighter">
-                        S
+                <!-- Logo & Brand (Official Scalyth Emblem + Wordmark with Endless Rising Golden A) -->
+                <div class="scalyth-logo-group flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <!-- North Star S-Path Emblem -->
+                    <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-7 sm:w-7 sm:h-8 transition-transform duration-300 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(212,175,55,0.35)] shrink-0" aria-label="Scalyth Emblem">
+                        <defs>
+                            <linearGradient id="scalythGoldGradNav" x1="100" y1="10" x2="100" y2="150" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFF2B2" />
+                                <stop offset="35%" stop-color="#E5B869" />
+                                <stop offset="70%" stop-color="#D4AF37" />
+                                <stop offset="100%" stop-color="#9A781E" />
+                            </linearGradient>
+                            <linearGradient id="scalythGoldCrossNav" x1="40" y1="70" x2="160" y2="70" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#9A781E" />
+                                <stop offset="50%" stop-color="#FFF5C0" />
+                                <stop offset="100%" stop-color="#9A781E" />
+                            </linearGradient>
+                            <linearGradient id="scalythPathSilverNav" x1="60" y1="80" x2="160" y2="230" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFFFFF" />
+                                <stop offset="25%" stop-color="#E2E8F0" />
+                                <stop offset="60%" stop-color="#94A3B8" />
+                                <stop offset="90%" stop-color="#475569" />
+                                <stop offset="100%" stop-color="#1E293B" />
+                            </linearGradient>
+                            <radialGradient id="starCoreGlowNav" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#FFEAA7" stop-opacity="0.9" />
+                                <stop offset="40%" stop-color="#D4AF37" stop-opacity="0.4" />
+                                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0" />
+                            </radialGradient>
+                        </defs>
+                        <circle cx="100" cy="70" r="45" fill="url(#starCoreGlowNav)" />
+                        <path d="M 100 80 C 82 86, 68 100, 68 116 C 68 134, 94 142, 116 150 C 142 160, 154 176, 154 195 C 154 212, 136 226, 75 236 C 125 228, 172 212, 172 186 C 172 162, 146 150, 122 140 C 102 132, 84 124, 84 112 C 84 98, 94 88, 100 80 Z" fill="url(#scalythPathSilverNav)" />
+                        <polygon points="100,10 103.5,60 100,70 96.5,60" fill="url(#scalythGoldGradNav)" />
+                        <polygon points="100,70 103.5,80 100,165 96.5,80" fill="url(#scalythGoldGradNav)" />
+                        <polygon points="42,70 90,67.5 100,70 90,72.5" fill="url(#scalythGoldCrossNav)" />
+                        <polygon points="100,70 110,67.5 158,70 110,72.5" fill="url(#scalythGoldCrossNav)" />
+                        <polygon points="100,70 120,50 105,68" fill="#FFF0A0" />
+                        <polygon points="100,70 80,90 95,72" fill="#D4AF37" />
+                        <polygon points="100,70 120,90 105,72" fill="#D4AF37" />
+                        <polygon points="100,70 80,50 95,68" fill="#FFF0A0" />
+                        <polygon points="100,64 105,70 100,76 95,70" fill="#FFFFFF" />
+                    </svg>
+
+                    <!-- Wordmark with Golden Chevron A -->
+                    <div class="font-heading font-extrabold text-sm sm:text-base tracking-[0.24em] uppercase text-white flex items-center leading-none">
+                        <span>SC</span>
+                        <!-- Endless Upward Motion Golden A -->
+                        <span class="scalyth-a-window" title="Scalyth">
+                            <span class="scalyth-a-track">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="miter">
+                                    <path d="M 3.5 21 L 12 3.5 L 20.5 21" />
+                                </svg>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="miter">
+                                    <path d="M 3.5 21 L 12 3.5 L 20.5 21" />
+                                </svg>
+                            </span>
+                        </span>
+                        <span>LYTH</span>
                     </div>
-                    <span class="font-heading font-bold text-sm tracking-widest uppercase text-white">
-                        Scalyth
-                    </span>
                 </div>
 
                 <!-- Right Action Links -->
