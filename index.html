@@ -188,27 +188,27 @@
         /* Scalyth Golden A Endless Upward Hover Motion */
         .scalyth-a-window {
             position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+            display: inline-block;
             overflow: hidden;
             height: 1.15em;
             width: 0.84em;
-            vertical-align: middle;
-            margin: 0 0.04em;
+            vertical-align: -0.1em;
+            margin: 0 0.05em;
+            line-height: 1;
         }
 
         .scalyth-a-track {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
+            display: block;
+            width: 100%;
+            margin: 0;
+            padding: 0;
             transform: translateY(0);
             will-change: transform;
         }
 
         .scalyth-a-track svg {
-            width: 0.82em;
+            display: block;
+            width: 0.84em;
             height: 1.15em;
             flex-shrink: 0;
             color: #E5B842;
@@ -232,6 +232,16 @@
 
         .scalyth-logo-group:hover .scalyth-a-track svg {
             filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.95));
+        }
+
+        /* Navbar Progressive Scroll Blur & Fade-out */
+        #main-header {
+            will-change: transform, opacity, filter;
+            transition: transform 0.15s ease-out, opacity 0.15s ease-out, filter 0.15s ease-out;
+        }
+        #navbar-pill {
+            will-change: transform, opacity, filter;
+            transition: transform 0.15s ease-out, opacity 0.15s ease-out, filter 0.15s ease-out;
         }
     </style>
 </head>
@@ -269,8 +279,8 @@
     <div id="main-landing" class="relative z-10 flex flex-col items-center w-full transition-all duration-700">
         
         <!-- FLOATING PILL NAVBAR -->
-        <header class="fixed top-0 left-0 right-0 flex justify-center z-50 pt-5 px-4 pointer-events-none">
-            <nav class="glass-pill rounded-full py-2.5 px-5 sm:px-6 w-full max-w-3xl flex items-center justify-between pointer-events-auto transition-all">
+        <header id="main-header" class="fixed top-0 left-0 right-0 flex justify-center z-50 pt-5 px-4 pointer-events-none">
+            <nav id="navbar-pill" class="glass-pill rounded-full py-2.5 px-5 sm:px-6 w-full max-w-3xl flex items-center justify-between pointer-events-auto transition-all">
                 
                 <!-- Logo & Brand (Official Scalyth Emblem + Wordmark with Endless Rising Golden A) -->
                 <div class="scalyth-logo-group flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none group" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
@@ -1699,6 +1709,52 @@
                 setTimeout(() => { closeWaitlist(); }, 2400);
             }, 800);
         }
+
+        
+        /* ----------------------------------------------------
+           NAVBAR PROGRESSIVE SCROLL BLUR & FADE (Dissolves long before footer)
+           ---------------------------------------------------- */
+        const mainNavbarPill = document.getElementById('navbar-pill');
+        const mainHeaderWrapper = document.getElementById('main-header');
+
+        function handleNavbarScrollBlur() {
+            if (!mainNavbarPill) return;
+            const scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+            
+            // Fades out and blurs between 50px and 380px (dissolves right as hero ends, long before footer)
+            const startFade = 50;
+            const endFade = 380;
+
+            if (scrollY <= startFade) {
+                mainNavbarPill.style.opacity = '1';
+                mainNavbarPill.style.filter = 'blur(0px)';
+                mainNavbarPill.style.transform = 'translateY(0px)';
+                mainNavbarPill.style.pointerEvents = 'auto';
+                mainNavbarPill.style.visibility = 'visible';
+            } else if (scrollY >= endFade) {
+                mainNavbarPill.style.opacity = '0';
+                mainNavbarPill.style.filter = 'blur(20px)';
+                mainNavbarPill.style.transform = 'translateY(-16px)';
+                mainNavbarPill.style.pointerEvents = 'none';
+                mainNavbarPill.style.visibility = 'hidden';
+            } else {
+                const factor = (scrollY - startFade) / (endFade - startFade); // 0 to 1
+                const opacity = Math.max(0, 1 - factor);
+                const blurPx = (factor * 18).toFixed(1);
+                const translateY = -(factor * 14).toFixed(1);
+
+                mainNavbarPill.style.opacity = opacity.toFixed(3);
+                mainNavbarPill.style.filter = `blur(${blurPx}px)`;
+                mainNavbarPill.style.transform = `translateY(${translateY}px)`;
+                mainNavbarPill.style.pointerEvents = opacity < 0.1 ? 'none' : 'auto';
+                mainNavbarPill.style.visibility = 'visible';
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            requestAnimationFrame(handleNavbarScrollBlur);
+        }, { passive: true });
+        handleNavbarScrollBlur();
 
         function triggerCelebration() {
             const duration = 3.5 * 1000;
