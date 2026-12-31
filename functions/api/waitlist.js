@@ -311,7 +311,148 @@ For data inquiries or removal requests, contact info@scalyth.tech.`;
         console.error('Welcome email error:', e);
       }
 
-      // Also send secure notification to founder
+      // Also send executive notification email to founder
+      const leadText = `New Scalyth Waitlist Lead
+
+Name: ${rawName}
+Email: ${rawEmail}
+Role: ${rawRole}
+Traffic Source: ${rawUtm}
+Submitted: ${timestamp}
+Tracking ID: ${trackingId}
+
+Reply directly to ${rawEmail} or review in the dashboard:
+https://waitlist.scalyth.tech/dashboard`;
+
+      const leadHtml = `
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Scalyth Waitlist Lead</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #F4F5F7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1E293B; -webkit-font-smoothing: antialiased; line-height: 1.55;">
+
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#F4F5F7" style="background-color: #F4F5F7; table-layout: fixed;">
+    <tr>
+      <td align="center" style="padding: 36px 16px 48px;">
+
+        <!-- Main Card -->
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
+
+          <!-- Subtle Top Accent Bar -->
+          <tr>
+            <td style="height: 4px; background: #0F172A; background-image: linear-gradient(90deg, #0F172A 0%, #334155 60%, #10B981 100%); font-size: 0; line-height: 0;">&nbsp;</td>
+          </tr>
+
+          <tr>
+            <td style="padding: 32px 32px 30px;">
+
+              <!-- Brand Header -->
+              <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 26px;">
+                <tr>
+                  <td align="left" style="vertical-align: middle;">
+                    <table border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td width="30" height="30" align="center" bgcolor="#0F172A" style="border-radius: 7px; vertical-align: middle;">
+                          <span style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 15px; font-weight: 800; color: #FFFFFF; line-height: 1;">S</span>
+                        </td>
+                        <td style="padding-left: 10px; vertical-align: middle;">
+                          <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0F172A;">SCALYTH</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                  <td align="right" style="vertical-align: middle;">
+                    <span style="display: inline-block; background-color: #ECFDF5; border: 1px solid #A7F3D0; color: #047857; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px;">New Lead</span>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Hero Lead Identity -->
+              <p style="margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #64748B;">
+                Waitlist Registration
+              </p>
+              <h1 style="margin: 0 0 4px; font-size: 24px; font-weight: 700; color: #0F172A; letter-spacing: -0.02em; line-height: 1.25;">
+                ${safeName}
+              </h1>
+              <p style="margin: 0 0 24px; font-size: 14px; color: #475569; font-weight: 500;">
+                ${safeRole}
+              </p>
+
+              <!-- Structured Lead Details Table -->
+              <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; margin: 0 0 24px; overflow: hidden;">
+                <tr>
+                  <td style="padding: 4px 20px;">
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="font-size: 13px; border-collapse: collapse;">
+                      <tr>
+                        <td width="128" style="padding: 12px 0; color: #64748B; border-bottom: 1px solid #E2E8F0;">Email</td>
+                        <td style="padding: 12px 0; color: #0F172A; font-weight: 500; border-bottom: 1px solid #E2E8F0;">
+                          <a href="mailto:${safeEmail}" style="color: #2563EB; text-decoration: none;">${safeEmail}</a>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td width="128" style="padding: 12px 0; color: #64748B; border-bottom: 1px solid #E2E8F0;">Role</td>
+                        <td style="padding: 12px 0; color: #0F172A; font-weight: 500; border-bottom: 1px solid #E2E8F0;">${safeRole}</td>
+                      </tr>
+                      <tr>
+                        <td width="128" style="padding: 12px 0; color: #64748B; border-bottom: 1px solid #E2E8F0;">Source</td>
+                        <td style="padding: 12px 0; border-bottom: 1px solid #E2E8F0;">
+                          <span style="display: inline-block; background-color: #EEF2F6; color: #334155; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; padding: 3px 8px; border-radius: 6px;">${safeUtm}</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td width="128" style="padding: 12px 0; color: #64748B; border-bottom: 1px solid #E2E8F0;">Submitted</td>
+                        <td style="padding: 12px 0; color: #334155; border-bottom: 1px solid #E2E8F0;">${timestamp}</td>
+                      </tr>
+                      <tr>
+                        <td width="128" style="padding: 12px 0; color: #64748B;">Tracking ID</td>
+                        <td style="padding: 12px 0; color: #0F172A; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; font-weight: 600;">${trackingId}</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Action Buttons -->
+              <table border="0" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="padding-right: 10px;">
+                    <a href="mailto:${safeEmail}?subject=Re%3A%20Your%20Scalyth%20Early%20Access" style="display: inline-block; background-color: #0F172A; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 11px 20px; border-radius: 8px; text-decoration: none;">
+                      Reply to Lead &rarr;
+                    </a>
+                  </td>
+                  <td>
+                    <a href="https://waitlist.scalyth.tech/dashboard" target="_blank" style="display: inline-block; background-color: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; font-size: 13px; font-weight: 600; padding: 10px 18px; border-radius: 8px; text-decoration: none;">
+                      Open Dashboard
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+        </table>
+
+        <!-- Footer -->
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; margin-top: 20px;">
+          <tr>
+            <td align="center" style="font-size: 11px; color: #94A3B8; line-height: 1.5;">
+              Scalyth Internal Notification &bull; waitlist.scalyth.tech<br />
+              Reference ${trackingId}
+            </td>
+          </tr>
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
+      `;
+
       try {
         await fetch('https://api.resend.com/emails', {
           method: 'POST',
@@ -322,19 +463,10 @@ For data inquiries or removal requests, contact info@scalyth.tech.`;
           body: JSON.stringify({
             from: 'Scalyth <welcome@scalyth.tech>',
             to: ['scalyth@gmail.com', 'info@scalyth.tech'],
-            subject: `Scalyth Waitlist Signup: ${safeName} (${safeRole}) [${trackingId}]`,
-            text: `New Scalyth Waitlist Lead\nName: ${safeName}\nEmail: ${safeEmail}\nRole: ${safeRole}\nSource: ${safeUtm}\nTime: ${timestamp}\nTracking ID: ${trackingId}`,
-            html: `
-              <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0A0A0F; color: #EDEDED; padding: 24px; border-radius: 12px;">
-                <h2 style="color: #34D399; margin: 0 0 12px; font-size: 18px;">Scalyth Waitlist Lead</h2>
-                <p><strong>Name:</strong> ${safeName}</p>
-                <p><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color: #60A5FA;">${safeEmail}</a></p>
-                <p><strong>Role:</strong> ${safeRole}</p>
-                <p><strong>Traffic Source:</strong> ${safeUtm}</p>
-                <p><strong>Time:</strong> ${timestamp}</p>
-                <p><strong>Tracking ID:</strong> <code>${trackingId}</code></p>
-              </div>
-            `,
+            reply_to: rawEmail,
+            subject: `New Waitlist Lead: ${rawName} (${rawRole}) · ${trackingId}`,
+            text: leadText,
+            html: leadHtml,
           }),
         }).catch(() => {});
       } catch (e) {}
