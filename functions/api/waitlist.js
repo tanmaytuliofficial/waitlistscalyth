@@ -115,7 +115,7 @@ export async function onRequestPost(context) {
       // Plain text part (Critical for SpamAssassin & Primary Inbox deliverability)
       const welcomeText = `Hi ${rawName},
 
-Thank you for requesting early access to Scalyth. We have received your registration.
+Welcome to the Scalyth waitlist! Your spot has been confirmed.
 
 Scalyth is building an autonomous intelligence layer for modern business — identifying operational bottlenecks in real time and orchestrating revenue workflows.
 
@@ -146,16 +146,21 @@ For data inquiries or removal requests, contact info@scalyth.tech.`;
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scalyth early access confirmation</title>
+  <title>Welcome to the Scalyth waitlist</title>
 </head>
-<body style="margin: 0; padding: 0; background-color: #F8FAFC; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1E293B; -webkit-font-smoothing: antialiased; line-height: 1.6;">
+<body style="margin: 0; padding: 0; background-color: #F4F5F7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1E293B; -webkit-font-smoothing: antialiased; line-height: 1.6;">
 
-  <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#F8FAFC" style="background-color: #F8FAFC; table-layout: fixed;">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" bgcolor="#F4F5F7" style="background-color: #F4F5F7; table-layout: fixed;">
     <tr>
       <td align="center" style="padding: 40px 16px 50px;">
         
         <!-- Main Card -->
-        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
+          
+          <!-- Subtle Top Accent Bar -->
+          <tr>
+            <td style="height: 4px; background: #0F172A; background-image: linear-gradient(90deg, #0F172A 0%, #334155 60%, #10B981 100%); font-size: 0; line-height: 0;">&nbsp;</td>
+          </tr>
           
           <!-- Inner Padding -->
           <tr>
@@ -177,14 +182,14 @@ For data inquiries or removal requests, contact info@scalyth.tech.`;
                     </table>
                   </td>
                   <td align="right">
-                    <span style="font-size: 12px; color: #64748B; font-weight: 500;">Early Access</span>
+                    <span style="display: inline-block; background-color: #ECFDF5; border: 1px solid #A7F3D0; color: #047857; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px;">Waitlist Confirmed</span>
                   </td>
                 </tr>
               </table>
 
               <!-- Greeting & Main Message -->
-              <h1 style="color: #0F172A; font-size: 22px; font-weight: 700; margin: 0 0 16px; letter-spacing: -0.01em; line-height: 1.3;">
-                Early access request confirmed
+              <h1 style="color: #0F172A; font-size: 24px; font-weight: 700; margin: 0 0 16px; letter-spacing: -0.02em; line-height: 1.25;">
+                Welcome to the Scalyth waitlist
               </h1>
 
               <p style="margin: 0 0 16px; font-size: 15px; color: #334155;">
@@ -192,7 +197,7 @@ For data inquiries or removal requests, contact info@scalyth.tech.`;
               </p>
 
               <p style="margin: 0 0 20px; font-size: 15px; color: #334155;">
-                Thank you for your interest in Scalyth. We have received your request for early access.
+                You're officially on the list. Thank you for requesting early access to Scalyth.
               </p>
 
               <p style="margin: 0 0 24px; font-size: 15px; color: #334155;">
@@ -292,7 +297,8 @@ For data inquiries or removal requests, contact info@scalyth.tech.`;
           body: JSON.stringify({
             from: fromAddress,
             to: Array.isArray(toAddress) ? toAddress : [toAddress],
-            subject: 'Scalyth early access confirmation',
+            reply_to: 'info@scalyth.tech',
+            subject: 'Welcome to the Scalyth waitlist',
             text: welcomeText,
             html: welcomeHtml,
           }),
@@ -472,7 +478,7 @@ https://waitlist.scalyth.tech/dashboard`;
       } catch (e) {}
     }
 
-    return new Response(JSON.stringify({ success: true, name: safeName, role: safeRole, trackingId }), {
+    return new Response(JSON.stringify({ success: true, welcomeSent, name: safeName, role: safeRole, trackingId }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
